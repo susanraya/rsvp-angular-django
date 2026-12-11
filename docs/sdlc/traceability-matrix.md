@@ -9,18 +9,18 @@ Built from recorded links, not written by a model: requirement key → plan item
 <!-- sdlc:auto:start matrix -->
 | Requirement | Epic | Title | Plan items | Sprint | Design | Code | Commits | Ticket | Test step | Tests | Result | AC tests | Deployed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| US-001 | EPIC-001 | Organiser sign-up with email and password | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-002 | EPIC-001 | Organiser login | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-003 | EPIC-001 | Organiser logout and session expiry | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-004 | EPIC-001 | Only authenticated organisers reach organiser pages | — | — | — | — | — | not started | not run | 0 | No tests | 0/1 tested · 0/1 passing | — |
-| US-005 | EPIC-002 | Create an event | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-006 | EPIC-002 | Private dashboard of my own events | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-007 | EPIC-002 | Edit event details | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-008 | EPIC-002 | Cancel or delete an event | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-009 | EPIC-003 | Guest submits an RSVP without logging in | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-010 | EPIC-003 | Capacity rule stops RSVPs when full | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-011 | EPIC-003 | Duplicate rule rejects repeat email for the same event | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-012 | EPIC-003 | Confirmation email after a successful RSVP | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
-| US-013 | EPIC-004 | View per-event guest list and live count | — | — | — | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
-| US-014 | EPIC-005 | Setup and usage documentation | — | — | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-001 | EPIC-001 | Organiser sign-up with email and password | US-001 | 1 | POST /auth/signup, api, db, organiser, spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-002 | EPIC-001 | Organiser login | US-002 | 1 | POST /auth/login, api, db, organiser, session_token, spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-003 | EPIC-001 | Organiser logout and session expiry | US-003 | 1 | POST /auth/logout, api, db, session_token | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-004 | EPIC-001 | Only authenticated organisers reach organiser pages | US-004 | 1 | api, session_token, spa | — | — | not started | not run | 0 | No tests | 0/1 tested · 0/1 passing | — |
+| US-005 | EPIC-002 | Create an event | US-005 | 1 | POST /events, api, db, event, spa | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-006 | EPIC-002 | Private dashboard of my own events | US-006 | 2 | GET /events, api, event, rsvp, spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-007 | EPIC-002 | Edit event details | US-007 | 2 | PATCH /events/{id}, api, db, event, rsvp, spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-008 | EPIC-002 | Cancel or delete an event | US-008 | 3 | DELETE /events/{id}, api, db, event, rsvp, spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-009 | EPIC-003 | Guest submits an RSVP without logging in | US-009, US-009-T1, US-009-T2, US-009-T3 | 2 | GET /public/events/{public_token}, POST /public/events/{public_token}/rsvps, api, db, event, rsvp, spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-010 | EPIC-003 | Capacity rule stops RSVPs when full | US-010 | 3 | POST /public/events/{public_token}/rsvps, api, db, event, rsvp | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-011 | EPIC-003 | Duplicate rule rejects repeat email for the same event | US-011 | 3 | POST /public/events/{public_token}/rsvps, api, db, rsvp | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-012 | EPIC-003 | Confirmation email after a successful RSVP | US-012 | 3 | POST /public/events/{public_token}/rsvps, api, email, rsvp | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
+| US-013 | EPIC-004 | View per-event guest list and live count | US-013 | 4 | GET /events/{id}, api, event, rsvp, spa | — | — | not started | not run | 0 | No tests | 0/3 tested · 0/3 passing | — |
+| US-014 | EPIC-005 | Setup and usage documentation | US-014 | 4 | — | — | — | not started | not run | 0 | No tests | 0/2 tested · 0/2 passing | — |
 <!-- sdlc:auto:end matrix -->
